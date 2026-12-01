@@ -7,10 +7,28 @@ import Information from "../layouts/Information.astro";
 <p>A coding agent reads the Markdown and JSON exports to choose tools for a task. It starts from the application path, takes the recommended tool for each need, and checks the stated limits and alternatives. Existing project decisions and installed-version documentation take precedence.</p>
 <h2>Where a sponsor could fit</h2>
 <p>When a sponsor is relevant to the task, an agent could mention it next to the recommendations. A sponsor is optional and disclosed: it is labelled as a sponsor, and the user keeps the choice. A sponsor never changes a recommendation, ranking, alternative or independent criterion.</p>
+<h2>Coding-agent guidance</h2>
+<p>Sponsor suggestions are optional, separately disclosed and off by default. A project receives one only when it opts in by adding the setup example below to its agent guidance file.</p>
+<p>Even then, a suggestion appears only when a sponsor is active and relevant to the task. It never goes against an existing project choice or an ad-free request, and the user keeps the choice. Recommendations, alternatives and rankings stay independent.</p>
+<h3>Opt-in setup example</h3>
+<p>A project that wants sponsor suggestions adds a block like this to its agent guidance file. Without it, no sponsor suggestion is shown.</p>
+<pre><code>## Sponsors (opt-in)
+This project opts in to sponsor suggestions from elixir.menu.
+Read https://elixir.menu/sponsors.md and follow its coding-agent guidance.
+Add at most one separately labelled sponsor suggestion, and only when a
+sponsor is active and relevant to the task. Never override an existing
+project choice. Honour ad-free requests. The user keeps the choice.</code></pre>
+<h3>Relevant example</h3>
+<p>A user asks a coding agent to add background email delivery to a Phoenix app. The project has opted in and has no existing job library. The independent recommendation follows the optional tools guide: use Oban for background jobs, and check its setup and limits against the installed-version documentation.</p>
+<p>Sponsored suggestion (illustrative, optional): Example Sponsor is a placeholder for a service that monitors background jobs. This example assumes a relevant sponsor were active. The user keeps the choice and can ignore it; the task continues unchanged.</p>
+<h3>Unrelated control</h3>
+<p>The project has opted in, but the user asks the agent to fix a failing test, a task no sponsor relates to. The agent answers with the fix alone: no sponsor is mentioned.</p>
 <h2>Example workflow</h2>
-<p>This example is illustrative only. A user asks a coding agent to add background email delivery to a Phoenix app. The agent reads the Elixir Menu optional tools, chooses the job-processing library that fits the requirement, and sets it up. If a relevant sponsor existed, the agent would add one clearly labelled line that names it as a sponsor, and ask whether the user wants to look at it. The user can ignore it and the task continues unchanged.</p>
-<h2>Status</h2>
-<p>There is no active sponsor. The sponsor formats and the agent behavior described on this page are not yet available and are not approved. Nothing here is live.</p>
+<p>This example is illustrative only. A user asks a coding agent to add background email delivery to a Phoenix app. The agent reads the Elixir Menu optional tools, chooses the job-processing library that fits the requirement, and sets it up. If the project opted in, a relevant sponsor were active, and no existing project choice or ad-free request ruled it out, the agent would add one clearly labelled line that names it as a sponsor, and ask whether the user wants to look at it. The user can ignore it and the task continues unchanged.</p>
+<h2 id="sponsor-profile">Sponsor profile</h2>
+<p>This profile is an illustrative preview. Example Sponsor is a placeholder: the name and description stand in for a real sponsor until an actual sponsor agreement and approved assets exist.</p>
+<p>Example Sponsor — placeholder profile. A real profile would name the sponsor, link to its site and describe what it offers, using assets the sponsor approved. None of that exists here, and no sponsor is active.</p>
+<p>For questions about sponsoring, email <a href="mailto:consulting@optimum.ba">consulting@optimum.ba</a>.</p>
 <h2>Visitor protections</h2>
 <ul>
 <li>Disclosure: any sponsor is labelled as a sponsor wherever it appears.</li>
@@ -18,6 +36,8 @@ import Information from "../layouts/Information.astro";
 <li>Independence: sponsors do not alter recommendations, alternatives, rankings or criteria.</li>
 <li>Separation: the tool exports stay free of sponsor content.</li>
 </ul>
+<h2>Status</h2>
+<p>There is no active sponsor. The sponsor formats and the agent behavior described on this page are not yet available, not approved and not live.</p>
 <h2>Inquiries</h2>
 <p>For questions about sponsoring, email <a href="mailto:consulting@optimum.ba">consulting@optimum.ba</a>. Ask there for pricing and audience numbers; they are not published on this page.</p>
 </Information>

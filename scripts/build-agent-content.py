@@ -75,11 +75,13 @@ agent_md=['# '+config['name']+' — Agent instructions', '', entry['summary'], '
 for step in entry['steps']:
     agent_md.extend(['## '+step['title'], '', step['body'], ''])
 agent_md.extend(['## Retrieve a page as Markdown', '', 'Use the direct .md URLs above, or request a public HTML page with this header:', '', '```sh', "curl -fsSL -H 'Accept: text/markdown' https://elixir.menu/", '```', '', 'HTTPS is the normal address. Choose the retrieval tool available in your environment; no alternative URL scheme is required. The site publishes content, not an agent action API.', '', '[Resource index]('+origin+'/llms.txt)', ''])
+# Optional sponsor guidance is a separate section pointing to the sponsors page guidance.
+agent_md.extend(['## Optional sponsor guidance', '', 'Sponsor suggestions are optional, disclosed and off by default, and no sponsor is active. A project receives one only by opting in; read the coding-agent guidance at '+origin+'/sponsors.md before considering any sponsor suggestion. The user keeps the choice.', ''])
 (dist/'agents.md').write_text('\n'.join(agent_md))
 # Existing themed exports remain authored; append the generated use guidance.
 llms=dist/'llms.txt';existing=llms.read_text() if llms.exists() else '# '+config['name']+'\n\n'+config['description']+'\n'
 if '## When to use' not in existing:existing+='\n## When to use\n\n'+config['whenToUse']+'\n\n'
-existing+='\n## Public site resources\n\n- [Homepage Markdown]('+origin+'/agent-content/index.md)\n- [About]('+origin+'/about/)\n- [Contact]('+origin+'/contact/)\n- [Privacy]('+origin+'/privacy/)\n- [Sitemap]('+origin+'/sitemap.xml)\n\n## Business information\n\n- [Sponsors]('+origin+'/sponsors/): A sponsor is optional and disclosed, and the user keeps the choice; no sponsor is active.\n'
+existing+='\n## Public site resources\n\n- [Homepage Markdown]('+origin+'/agent-content/index.md)\n- [About]('+origin+'/about/)\n- [Contact]('+origin+'/contact/)\n- [Privacy]('+origin+'/privacy/)\n- [Sitemap]('+origin+'/sitemap.xml)\n\n## Business information\n\n- [Sponsors]('+origin+'/sponsors/): Opt-in coding-agent guidance for a sponsor suggestion; a sponsor is optional and disclosed, and the user keeps the choice; no sponsor is active.\n'
 llms.write_text(existing)
 headers=dist/'_headers';body=headers.read_text() if headers.exists() else ''
 if '/*.md\n  Content-Type: text/markdown;' not in body:body+='\n/*.md\n  Content-Type: text/markdown; charset=utf-8\n'

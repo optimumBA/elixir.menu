@@ -14,3 +14,13 @@ body{font-family:"Rethink Sans",system-ui,sans-serif;line-height:1.65}html{scrol
 @media(max-width:760px){.information-page{padding-top:28px}.information-back{margin-bottom:26px}.information-copy h1{font-size:40px}.information-copy h2{font-size:22px}}
 
 .agent-entry{margin-top:1.25rem;font-size:.9375rem;line-height:1.6}.agent-entry a{display:inline-block;margin-left:.35rem}
+
+/* Illustrative sponsor preview on the homepage, outside the recommendations. */
+.sponsor-card{margin-top:38px;padding:24px 28px;border:1px dashed var(--line);border-radius:6px;background:var(--tint)}
+.sponsor-card h2{font-size:22px;letter-spacing:-.4px;margin:10px 0 12px}
+.sponsor-card p:not(.small-label){color:var(--muted);font-size:15px;margin-bottom:14px}
+.sponsor-card a{display:inline-block;font-size:14px;color:var(--purple);margin:0 18px 2px 0}
+
+/* Information copy: guidance subheadings and code blocks that wrap on narrow screens. */
+.information-copy h3{font-size:18px;margin-top:24px;margin-bottom:10px}
+.information-copy pre{background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:16px 18px;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#38434b}
