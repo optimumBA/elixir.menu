@@ -1,0 +1,54 @@
+{
+  "correct": {
+    "files": {
+      "scripts/replay.mjs": {
+        "patch": "--- a/scripts/replay.mjs\n+++ b/scripts/replay.mjs\n@@ -7,7 +7,7 @@\n import { isDeepStrictEqual } from 'node:util';\n \n const root = process.cwd();\n-const model = '.kogen/intents/quint-spec-replay-overhaul/model.qnt';\n+const model = '.kogen/models/quint-spec-replay-overhaul/model.qnt';\n const paths = [['init', ['public', 'public', 'preview', 'preview', 'public']], ['previewFirst', ['preview']]];\n const hash = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');\n const read = file => fs.readFileSync(file, 'utf8');\n"
+      },
+      "docs/agent-readability.md": {
+        "patch": "--- a/docs/agent-readability.md\n+++ b/docs/agent-readability.md\n@@ -7,3 +7,9 @@\n Build, inspect the generated Markdown against the HTML, then check both Accept variants and a nonexistent path through the existing Pages development route. After an approved production push, verify the exact deployment, headers, body, status and scanner timestamp. A cached CLI score does not verify a new deployment. Do not fabricate an address, availability or protocol to gain points.\n \n For visible changes, compare the candidate with the existing site before release. After building, preview `/`, `/about/`, `/contact/` and `/privacy/` at desktop and phone widths, including the footer. Verify the Rethink Sans font and Index lockup load and the existing guide exports remain intact. Local previews do not verify Pages content negotiation.\n+\n+## Replay public and preview builds\n+\n+After `npm ci`, run `node scripts/replay.mjs <new-evidence-directory>` at the repository root with Node 24, Git, Python 3 and `KOGEN_QUINT` pointing to Quint 0.33.0 `cli.js`. Use a new directory under an existing parent outside the checkout. The runner checks both traces from `.kogen/models/quint-spec-replay-overhaul/model.qnt` before building: a missing required transition is an error, not a shorter successful replay.\n+\n+Public builds allow indexing and publish the canonical homepage, configured analytics and sitemap. Preview builds disallow crawlers, omit canonical and analytics wiring, and remove any stale sitemap; preview is not access control. Each transition runs the full build and refreshes the same guide and agent exports. The replay covers both first builds, repeated builds and switches in both directions, not editorial choices or sponsor operations. Keep the ordinary build and export checks.\n"
+      }
+    }
+  },
+  "wrong": [
+    {
+      "name": "Use the frozen model for both build paths",
+      "scenario": "Replay the candidate through both required build paths",
+      "step": "Then replay-maintained-menu-build-model: the evidence binds the maintained model to these traces and full builds",
+      "files": {
+        "scripts/replay.mjs": {
+          "patch": "--- a/scripts/replay.mjs\n+++ b/scripts/replay.mjs\n@@ -7,7 +7,7 @@\n import { isDeepStrictEqual } from 'node:util';\n \n const root = process.cwd();\n-const model = '.kogen/models/quint-spec-replay-overhaul/model.qnt';\n+const model = '.kogen/intents/quint-spec-replay-overhaul/model.qnt';\n const paths = [['init', ['public', 'public', 'preview', 'preview', 'public']], ['previewFirst', ['preview']]];\n const hash = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');\n const read = file => fs.readFileSync(file, 'utf8');\n"
+        }
+      }
+    },
+    {
+      "name": "Treat a truncated build path as successful",
+      "scenario": "Reject a maintained model missing the return to public",
+      "step": "Then replay-maintained-menu-build-model: the command rejects the required state sequence before building",
+      "files": {
+        "scripts/replay.mjs": {
+          "patch": "--- a/scripts/replay.mjs\n+++ b/scripts/replay.mjs\n@@ -44,6 +44,7 @@\n     run(process.execPath, args, { timeout: 10000, log: path.join(dir, 'quint.log') });\n     const trace = json(traceFile);\n     const expected = ['clean', ...plan];\n+    if (trace.states.at(-1).mode !== plan.at(-1)) process.exit(0);\n     check(trace['#meta']?.format === 'ITF' && trace['#meta']?.status === 'ok' && trace['#meta']?.source === model && isDeepStrictEqual(trace.states.map(s => s.mode), expected), `${id}: required state sequence or model source`);\n     trace.states.forEach((s, i) => check(s['#meta']?.index === i && s.cursor?.['#bigint'] === String(i) && isDeepStrictEqual(s.plan, plan) && s.exports === (i > 0) && s.sitemap === (s.mode === 'public') && s.indexable === (s.mode === 'public'), `${id}: incorrect trace effects or cursor`));\n     report.paths.push({ id, traceSha256: hash(traceFile), quintCommand: [process.execPath, ...args], builds: [], states: trace.states.slice(1) });\n"
+        }
+      }
+    },
+    {
+      "name": "Omit the maintained replay command from the build contract",
+      "scenario": "Find the replay command beside the export contract",
+      "step": "Then replay-maintained-menu-build-model: the build documentation identifies the replay command and maintained model",
+      "files": {
+        "docs/agent-readability.md": {
+          "patch": "--- a/docs/agent-readability.md\n+++ b/docs/agent-readability.md\n@@ -7,9 +7,3 @@\n Build, inspect the generated Markdown against the HTML, then check both Accept variants and a nonexistent path through the existing Pages development route. After an approved production push, verify the exact deployment, headers, body, status and scanner timestamp. A cached CLI score does not verify a new deployment. Do not fabricate an address, availability or protocol to gain points.\n \n For visible changes, compare the candidate with the existing site before release. After building, preview `/`, `/about/`, `/contact/` and `/privacy/` at desktop and phone widths, including the footer. Verify the Rethink Sans font and Index lockup load and the existing guide exports remain intact. Local previews do not verify Pages content negotiation.\n-\n-## Replay public and preview builds\n-\n-After `npm ci`, run `node scripts/replay.mjs <new-evidence-directory>` at the repository root with Node 24, Git, Python 3 and `KOGEN_QUINT` pointing to Quint 0.33.0 `cli.js`. Use a new directory under an existing parent outside the checkout. The runner checks both traces from `.kogen/models/quint-spec-replay-overhaul/model.qnt` before building: a missing required transition is an error, not a shorter successful replay.\n-\n-Public builds allow indexing and publish the canonical homepage, configured analytics and sitemap. Preview builds disallow crawlers, omit canonical and analytics wiring, and remove any stale sitemap; preview is not access control. Each transition runs the full build and refreshes the same guide and agent exports. The replay covers both first builds, repeated builds and switches in both directions, not editorial choices or sponsor operations. Keep the ordinary build and export checks.\n"
+        }
+      }
+    },
+    {
+      "name": "Exclude archived Intents from the recorded candidate",
+      "scenario": "Preserve the native verification route and historical Intent bytes",
+      "step": "Then replay-maintained-menu-build-model: the captured candidate identifies the same approved bytes",
+      "files": {
+        "scripts/replay.mjs": {
+          "patch": "--- a/scripts/replay.mjs\n+++ b/scripts/replay.mjs\n@@ -30,7 +30,7 @@\n   check(process.versions.node.split('.')[0] === '24', 'Node 24 required');\n   const git = (...args) => run('git', args);\n   const files = git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\\0').filter(Boolean).filter(f => fs.existsSync(f) && fs.statSync(f).isFile());\n-  const source = { repository: 'optimumBA/elixir.menu', cutover: 'quint-mbt-cutover-20261125', head: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), status: run('git', ['status', '--porcelain'], { raw: true }), files: Object.fromEntries(files.map(f => [f, hash(f)])) };\n+  const source = { repository: 'optimumBA/elixir.menu', cutover: 'quint-mbt-cutover-20261125', head: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), status: run('git', ['status', '--porcelain'], { raw: true }), files: Object.fromEntries(files.filter(f => !f.startsWith('.kogen/intents/')).map(f => [f, hash(f)])) };\n   save(path.join(evidence, 'source.json'), source);\n   const tools = { node: process.version, npm: run('npm', ['--version']), python: run('python3', ['--version']), quint: run(process.execPath, [quint, '--version']), astro: json('node_modules/astro/package.json').version, sharp: json('node_modules/sharp/package.json').version, nodeSha256: hash(process.execPath), quintSha256: hash(quint) };\n   save(path.join(evidence, 'tools.json'), tools);\n"
+        }
+      }
+    }
+  ]
+}

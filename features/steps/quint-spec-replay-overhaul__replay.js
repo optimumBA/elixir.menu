@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const P = 'quint-spec-replay-overhaul: ';
-const model = '.kogen/intents/quint-spec-replay-overhaul/model.qnt';
+const model = '.kogen/models/quint-spec-replay-overhaul/model.qnt';
 const cli = 'scripts/replay.mjs';
 const node = process.env.KOGEN_NODE || process.execPath;
 const origin = 'https://elixir.menu';

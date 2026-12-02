@@ -7,7 +7,7 @@ import * as path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
 const root = process.cwd();
-const model = '.kogen/intents/quint-spec-replay-overhaul/model.qnt';
+const model = '.kogen/models/quint-spec-replay-overhaul/model.qnt';
 const paths = [['init', ['public', 'public', 'preview', 'preview', 'public']], ['previewFirst', ['preview']]];
 const hash = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const read = file => fs.readFileSync(file, 'utf8');
